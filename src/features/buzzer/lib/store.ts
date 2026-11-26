@@ -1,6 +1,9 @@
 import { create } from 'zustand'
 
-import { BUZZER_COLORS, type BuzzerColor } from '@/features/buzzer/lib/types'
+import {
+	BUZZER_COLORS,
+	type BuzzerColor,
+} from '@/features/buzzer/lib/variables'
 
 type BuzzerState = {
 	winner: BuzzerColor

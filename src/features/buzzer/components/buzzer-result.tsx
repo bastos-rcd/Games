@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Button from '@/components/ui/button'
 
 import { buzzerStore } from '@/features/buzzer/lib/store'
-import { BUZZER_COLORS } from '@/features/buzzer/lib/types'
+import { BUZZER_COLORS } from '@/features/buzzer/lib/variables'
 
 export default function BuzzerResult() {
 	const navigate = useNavigate()

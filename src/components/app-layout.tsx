@@ -2,10 +2,10 @@ import { Outlet } from 'react-router'
 
 export default function AppLayout() {
 	return (
-		<div className="bg-background fixed inset-0 overflow-y-auto overscroll-contain">
-			<div className="mx-auto flex min-h-full w-full flex-col justify-start gap-4 p-4 md:hidden">
+		<main className="bg-background fixed inset-0 mx-auto flex max-h-dvh overscroll-contain">
+			<div className="flex min-h-full flex-1 flex-col justify-start gap-4 overflow-hidden p-4 md:hidden">
 				<Outlet />
 			</div>
-		</div>
+		</main>
 	)
 }

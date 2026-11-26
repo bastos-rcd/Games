@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-import type { GameLink } from '@/features/games/lib/types'
+import type { GameLink } from '@/features/games/lib/variables'
 
 type GameCardProps = {
 	game: GameLink

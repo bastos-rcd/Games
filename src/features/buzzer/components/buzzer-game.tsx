@@ -1,6 +1,6 @@
 import BuzzerCard from '@/features/buzzer/components/buzzer-card'
 import { buzzerStore } from '@/features/buzzer/lib/store'
-import { BUZZER_COLORS } from '@/features/buzzer/lib/types'
+import { BUZZER_COLORS } from '@/features/buzzer/lib/variables'
 
 export default function BuzzerGame() {
 	const { win } = buzzerStore()
