@@ -6,6 +6,7 @@ import BuzzerPage from '@/features/buzzer/pages/buzzer'
 import ChooserPage from '@/features/chooser/pages/chooser'
 import DartsPage from '@/features/darts/pages/darts'
 import GamesPage from '@/features/games/pages/games'
+import UndercoverPage from '@/features/undercover/pages/undercover'
 
 export default function App() {
 	return (
@@ -17,6 +18,7 @@ export default function App() {
 					<Route path="buzzer" element={<BuzzerPage />} />
 					<Route path="chooser" element={<ChooserPage />} />
 					<Route path="darts" element={<DartsPage />} />
+					<Route path="undercover" element={<UndercoverPage />} />
 				</Route>
 			</Routes>
 		</BrowserRouter>

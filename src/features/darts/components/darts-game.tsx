@@ -6,7 +6,7 @@ import DartsCheckout from '@/features/darts/components/darts-checkout'
 import DartsTarget from '@/features/darts/components/darts-target'
 import ScoreList from '@/features/darts/components/score-list'
 import { dartsStore } from '@/features/darts/lib/store'
-import type { Player } from '@/features/darts/lib/variables'
+import type { Player } from '@/features/players/lib/variables'
 
 export default function DartsGame() {
 	const { stop, players, classment, darts } = dartsStore()

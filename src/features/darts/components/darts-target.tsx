@@ -1,9 +1,10 @@
 import { CircleX, Undo } from 'lucide-react'
 import { useState } from 'react'
 
-import { NUMBERS, type Player } from '@/features/darts/lib/variables'
 import { speak } from '@/features/darts/lib/speak'
 import { dartsStore } from '@/features/darts/lib/store'
+import { NUMBERS } from '@/features/darts/lib/variables'
+import type { Player } from '@/features/players/lib/variables'
 
 type DartsTargetProps = {
 	player: Player

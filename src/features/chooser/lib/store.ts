@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 
+import { pickRandom } from '@/lib/random'
+
 import {
 	CHOOSER_STATUS,
 	type ChooserStatus,
@@ -52,7 +54,7 @@ export const chooserStore = create<ChooserState>((set, get) => ({
 		const { touches } = get()
 		if (touches.length === 0) return
 
-		const winner = touches[Math.floor(Math.random() * touches.length)]
+		const winner = pickRandom(touches)
 		set({ winner: winner.id, status: CHOOSER_STATUS.RESULT })
 		navigator.vibrate?.(200)
 	},

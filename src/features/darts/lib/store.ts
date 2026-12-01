@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 
-import type { Dart, Player } from '@/features/darts/lib/variables'
+import type { Dart } from '@/features/darts/lib/variables'
+import type { Player } from '@/features/players/lib/variables'
 
 type DartsState = {
 	status: boolean

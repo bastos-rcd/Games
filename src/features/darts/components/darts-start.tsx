@@ -1,22 +1,19 @@
-import { useNavigate } from 'react-router-dom'
-
-import Divider from '@/components/ui/divider'
+import QuitButton from '@/components/quit-button'
 import Button from '@/components/ui/button'
+import Divider from '@/components/ui/divider'
 
-import PlayerCreate from '@/features/darts/components/player-create'
-import PlayerList from '@/features/darts/components/player-list'
 import { dartsStore } from '@/features/darts/lib/store'
+import PlayerCreate from '@/features/players/components/player-create'
+import PlayerList from '@/features/players/components/player-list'
 
 export default function DartsStart() {
-	const navigate = useNavigate()
-
-	const { start, players } = dartsStore()
+	const { start, players, addPlayer, removePlayer } = dartsStore()
 
 	return (
 		<>
-			<PlayerCreate />
+			<PlayerCreate players={players} onAdd={addPlayer} />
 
-			<PlayerList />
+			<PlayerList players={players} onRemove={removePlayer} />
 
 			<Divider />
 
@@ -24,9 +21,7 @@ export default function DartsStart() {
 				Jouer
 			</Button>
 
-			<Button variant="dark" onClick={() => navigate('/')}>
-				Quitter
-			</Button>
+			<QuitButton />
 		</>
 	)
 }

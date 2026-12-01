@@ -4,11 +4,14 @@ import { useState, type SubmitEvent } from 'react'
 import Button from '@/components/ui/button'
 import Field from '@/components/ui/field'
 
-import { dartsStore } from '@/features/darts/lib/store'
+import { PLAYER_NAME_MAX, type Player } from '@/features/players/lib/variables'
 
-export default function PlayerCreate() {
-	const { players, addPlayer } = dartsStore()
+type PlayerCreateProps = {
+	players: Player[]
+	onAdd: (player: Player) => void
+}
 
+export default function PlayerCreate({ players, onAdd }: PlayerCreateProps) {
 	const [error, setError] = useState<string>()
 
 	const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
@@ -29,7 +32,7 @@ export default function PlayerCreate() {
 		}
 
 		setError(undefined)
-		addPlayer({ id: crypto.randomUUID(), name })
+		onAdd({ id: crypto.randomUUID(), name })
 		form.reset()
 	}
 
@@ -41,10 +44,12 @@ export default function PlayerCreate() {
 				name="name"
 				type="text"
 				inputMode="text"
+				maxLength={PLAYER_NAME_MAX}
 			/>
 
 			<Button
 				type="submit"
+				aria-label="Ajouter le joueur"
 				className={`h-fit ${error ? 'self-center' : 'self-end'}`}
 			>
 				<Plus />

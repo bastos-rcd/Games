@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 import ScoreItem from '@/features/darts/components/score-item'
 import { dartsStore } from '@/features/darts/lib/store'
-import type { Dart, Player, Score } from '@/features/darts/lib/variables'
+import type { Dart, Score } from '@/features/darts/lib/variables'
+import type { Player } from '@/features/players/lib/variables'
 
 type ScoreListProps = {
 	current?: Player

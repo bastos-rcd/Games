@@ -5,7 +5,7 @@ import Divider from '@/components/ui/divider'
 import ScoreItem from '@/features/darts/components/score-item'
 import { suggest } from '@/features/darts/lib/checkout'
 import { dartsStore } from '@/features/darts/lib/store'
-import type { Player } from '@/features/darts/lib/variables'
+import type { Player } from '@/features/players/lib/variables'
 
 type DartsCheckoutProps = {
 	player: Player

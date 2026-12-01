@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 
-import Button from '@/components/ui/button'
+import QuitButton from '@/components/quit-button'
 
 import ChooserGame from '@/features/chooser/components/chooser-game'
 import { chooserStore } from '@/features/chooser/lib/store'
@@ -12,8 +11,6 @@ import {
 } from '@/features/chooser/lib/variables'
 
 export default function ChooserPage() {
-	const navigate = useNavigate()
-
 	const { status, touches, setStatus, choose, reset } = chooserStore()
 
 	const ids = touches.map((t) => t.id).join(',')
@@ -40,9 +37,7 @@ export default function ChooserPage() {
 		<>
 			<ChooserGame />
 
-			<Button variant="dark" onClick={() => navigate('/')}>
-				Quitter
-			</Button>
+			<QuitButton />
 		</>
 	)
 }
