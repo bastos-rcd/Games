@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+	/* Neutrals */
+	--color-background: #f7f7f5;
+	--color-surface: #ffffff;
+	--color-border: #e4e2dc;
+	--color-primary: #1c1b1f;
+	--color-secondary: #6b6a72;
+
+	/* Accent */
+	--color-accent: #4338ca;
+
+	/* Functional */
+	--color-error: #dc2626;
+	--color-info: #0369a1;
+	--color-success: #15803d;
+	--color-warning: #b45309;
+
+	--font-sans: 'Comic Relief', serif;
+}
+
+@layer base {
+	html,
+	body,
+	#root {
+		height: 100%;
+	}
+
+	html {
+		-webkit-text-size-adjust: 100%;
+		overscroll-behavior: none;
+	}
+
+	body {
+		@apply bg-background text-primary font-sans antialiased select-none;
+		margin: 0;
+		overscroll-behavior: none;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		-webkit-touch-callout: none;
+	}
+
+	input,
+	textarea,
+	select {
+		@apply select-text;
+		font-size: 16px;
+	}
+}
+
+@layer utilities {
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+	.no-scrollbar {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+}
