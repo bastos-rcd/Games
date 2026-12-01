@@ -1,0 +1,11 @@
+services:
+  games:
+    build: .
+    container_name: games
+    restart: unless-stopped
+    networks:
+      - cloudflare
+
+networks:
+  cloudflare:
+    external: true
