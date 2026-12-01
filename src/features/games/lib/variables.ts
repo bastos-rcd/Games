@@ -20,4 +20,8 @@ export const GAMES: GameLink[] = [
 		label: 'Undercover',
 		name: 'undercover',
 	},
+	{
+		label: 'Loup-Garou',
+		name: 'werewolf',
+	},
 ]

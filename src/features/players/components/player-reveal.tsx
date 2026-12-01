@@ -15,8 +15,6 @@ type PlayerRevealProps = {
 	nextLabel?: string
 }
 
-// Écran "passe le téléphone" : le secret reste caché jusqu'à ce que le
-// joueur appuie. Utiliser `key={player.id}` pour réinitialiser l'état.
 export default function PlayerReveal({
 	player,
 	children,
