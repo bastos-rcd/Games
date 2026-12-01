@@ -1,14 +1,16 @@
 import { useState } from 'react'
 
+import QuitGameButton from '@/components/quit-game-button'
 import Badge from '@/components/ui/badge'
 import Button from '@/components/ui/button'
+import ConfirmDialog from '@/components/ui/confirm-dialog'
 import Divider from '@/components/ui/divider'
 import Modal from '@/components/ui/modal'
 
 import { normalize } from '@/lib/normalize'
 
+import PlayerGrid from '@/features/players/components/player-grid'
 import UndercoverGuessDialog from '@/features/undercover/components/undercover-guess-dialog'
-import UndercoverMember from '@/features/undercover/components/undercover-member'
 import UndercoverWordDialog from '@/features/undercover/components/undercover-word-dialog'
 import { countRoles, pickWinner } from '@/features/undercover/lib/game'
 import { undercoverStore } from '@/features/undercover/lib/store'
@@ -23,7 +25,6 @@ type Dialog =
 	| { type: 'vote'; member: Member }
 	| { type: 'guess'; member: Member }
 	| { type: 'out'; member: Member; wrong: boolean }
-	| { type: 'quit' }
 
 export default function UndercoverGame() {
 	const { members, words, starter, round, eliminate, finish, reset } =
@@ -34,6 +35,8 @@ export default function UndercoverGame() {
 
 	const counts = countRoles(members)
 	const first = members.find((m) => m.id === starter)
+
+	const alive = members.filter((m) => m.eliminated === null)
 
 	const handleClick = (member: Member) =>
 		setDialog({ type: voting ? 'vote' : 'word', member })
@@ -76,18 +79,17 @@ export default function UndercoverGame() {
 				)}
 			</div>
 
-			<div className="no-scrollbar flex-1 overflow-y-auto">
-				<div className="grid grid-cols-2 gap-2">
-					{members.map((member) => (
-						<UndercoverMember
-							key={member.id}
-							member={member}
-							voting={voting}
-							onClick={handleClick}
-						/>
-					))}
-				</div>
-			</div>
+			<PlayerGrid
+				players={members}
+				selected={voting ? alive.map((m) => m.id) : []}
+				disabled={(member) => member.eliminated !== null}
+				footer={(member) =>
+					member.eliminated !== null && (
+						<Badge variant={ROLE_VARIANTS[member.role]}>{member.role}</Badge>
+					)
+				}
+				onSelect={handleClick}
+			/>
 
 			<Divider />
 
@@ -95,9 +97,7 @@ export default function UndercoverGame() {
 				{voting ? 'Annuler le vote' : 'Voter'}
 			</Button>
 
-			<Button variant="dark" onClick={() => setDialog({ type: 'quit' })}>
-				Quitter
-			</Button>
+			<QuitGameButton onQuit={reset} />
 
 			{dialog?.type === 'word' && (
 				<UndercoverWordDialog
@@ -108,24 +108,12 @@ export default function UndercoverGame() {
 			)}
 
 			{dialog?.type === 'vote' && (
-				<Modal
+				<ConfirmDialog
 					title={`Éliminer ${dialog.member.name} ?`}
-					onClose={() => setDialog(undefined)}
-				>
-					<div className="flex flex-row gap-2">
-						<Button className="flex-1" onClick={() => setDialog(undefined)}>
-							Annuler
-						</Button>
-
-						<Button
-							variant="danger"
-							className="flex-1"
-							onClick={() => handleVote(dialog.member)}
-						>
-							Éliminer
-						</Button>
-					</div>
-				</Modal>
+					confirmLabel="Éliminer"
+					onConfirm={() => handleVote(dialog.member)}
+					onCancel={() => setDialog(undefined)}
+				/>
 			)}
 
 			{dialog?.type === 'guess' && (
@@ -154,23 +142,6 @@ export default function UndercoverGame() {
 					<Button variant="dark" onClick={handleContinue}>
 						Continuer
 					</Button>
-				</Modal>
-			)}
-
-			{dialog?.type === 'quit' && (
-				<Modal
-					title="Abandonner la partie ?"
-					onClose={() => setDialog(undefined)}
-				>
-					<div className="flex flex-row gap-2">
-						<Button className="flex-1" onClick={() => setDialog(undefined)}>
-							Annuler
-						</Button>
-
-						<Button variant="danger" className="flex-1" onClick={reset}>
-							Quitter
-						</Button>
-					</div>
 				</Modal>
 			)}
 		</>

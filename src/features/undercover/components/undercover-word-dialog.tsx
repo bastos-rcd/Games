@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import Button from '@/components/ui/button'
+import ConfirmDialog from '@/components/ui/confirm-dialog'
 import Modal from '@/components/ui/modal'
 
 import UndercoverSecret from '@/features/undercover/components/undercover-secret'
@@ -21,21 +22,14 @@ export default function UndercoverWordDialog({
 
 	if (!visible)
 		return (
-			<Modal title={`Es-tu ${member.name} ?`} onClose={onClose}>
-				<div className="flex flex-row gap-2">
-					<Button className="flex-1" onClick={onClose}>
-						Non
-					</Button>
-
-					<Button
-						variant="dark"
-						className="flex-1"
-						onClick={() => setVisible(true)}
-					>
-						Oui
-					</Button>
-				</div>
-			</Modal>
+			<ConfirmDialog
+				title={`Es-tu ${member.name} ?`}
+				cancelLabel="Non"
+				confirmLabel="Oui"
+				variant="dark"
+				onConfirm={() => setVisible(true)}
+				onCancel={onClose}
+			/>
 		)
 
 	return (

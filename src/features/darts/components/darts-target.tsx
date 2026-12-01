@@ -1,6 +1,8 @@
 import { CircleX, Undo } from 'lucide-react'
 import { useState } from 'react'
 
+import ConfirmDialog from '@/components/ui/confirm-dialog'
+
 import { speak } from '@/features/darts/lib/speak'
 import { dartsStore } from '@/features/darts/lib/store'
 import { NUMBERS } from '@/features/darts/lib/variables'
@@ -23,6 +25,7 @@ export default function DartsTarget({ player }: DartsTargetProps) {
 	} = dartsStore()
 
 	const [multiplier, setMultiplier] = useState<1 | 2 | 3>(1)
+	const [stopping, setStopping] = useState<boolean>(false)
 
 	const handleClick = (value: number, multiplier: number) => {
 		const totalScore = value * multiplier
@@ -121,10 +124,6 @@ export default function DartsTarget({ player }: DartsTargetProps) {
 		removeDart(lastDart.id)
 	}
 
-	const handleStop = () => {
-		if (confirm('Arrêter la partie ?')) stop()
-	}
-
 	return (
 		<div className="grid grid-cols-7 gap-1">
 			{NUMBERS.map((num) => (
@@ -167,10 +166,19 @@ export default function DartsTarget({ player }: DartsTargetProps) {
 
 			<button
 				className="bg-error/75 flex aspect-square items-center justify-center rounded-xl"
-				onClick={handleStop}
+				onClick={() => setStopping(true)}
 			>
 				<CircleX />
 			</button>
+
+			{stopping && (
+				<ConfirmDialog
+					title="Arrêter la partie ?"
+					confirmLabel="Arrêter"
+					onConfirm={stop}
+					onCancel={() => setStopping(false)}
+				/>
+			)}
 		</div>
 	)
 }
